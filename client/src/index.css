@@ -1,0 +1,305 @@
+@import "@fontsource-variable/geist";
+@import "tailwindcss";
+
+/* Tailwind class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==============================
+   LIGHT THEME
+================================= */
+
+:root {
+  color-scheme: light;
+
+  --campus-bg: #f9f6f2;
+  --campus-card: #ffffff;
+  --campus-secondary: #fce8df;
+  --campus-surface: #f0e5db;
+
+  --campus-primary: #c24120;
+  --campus-hover: #a83216;
+  --campus-accent: #ffdfd0;
+  --campus-on-primary: #ffffff;
+
+  --campus-text: #211a16;
+  --campus-muted: #655b53;
+  --campus-border: #ded2c7;
+
+  --campus-upvote: #c24120;
+  --campus-downvote: #3155b5;
+  --campus-success: #16803d;
+  --campus-danger: #c52222;
+  --campus-warning: #975600;
+
+  --campus-scrollbar: #cdbdb0;
+  --campus-scrollbar-hover: #a99789;
+  --campus-selection: #ffc9b3;
+}
+
+/* ==============================
+   DARK THEME
+================================= */
+
+.dark {
+  color-scheme: dark;
+
+  --campus-bg: #12100e;
+  --campus-card: #1e1916;
+  --campus-secondary: #35231b;
+  --campus-surface: #392b23;
+
+  --campus-primary: #ff916b;
+  --campus-hover: #ffab8c;
+  --campus-accent: #512b1d;
+  --campus-on-primary: #21130d;
+
+  --campus-text: #fff4eb;
+  --campus-muted: #c4b3a6;
+  --campus-border: #493a31;
+
+  --campus-upvote: #ff916b;
+  --campus-downvote: #8eaaff;
+  --campus-success: #4ade80;
+  --campus-danger: #ff7070;
+  --campus-warning: #fbbf24;
+
+  --campus-scrollbar: #594438;
+  --campus-scrollbar-hover: #806252;
+  --campus-selection: #713b27;
+}
+
+/* ==============================
+   TAILWIND THEME
+================================= */
+
+@theme inline {
+  --font-sans: "Geist Variable", sans-serif;
+
+  --color-campus-bg: var(--campus-bg);
+  --color-campus-card: var(--campus-card);
+  --color-campus-secondary: var(--campus-secondary);
+  --color-campus-surface: var(--campus-surface);
+
+  --color-campus-primary: var(--campus-primary);
+  --color-campus-hover: var(--campus-hover);
+  --color-campus-accent: var(--campus-accent);
+  --color-campus-on-primary: var(--campus-on-primary);
+
+  --color-campus-text: var(--campus-text);
+  --color-campus-muted: var(--campus-muted);
+  --color-campus-border: var(--campus-border);
+
+  --color-campus-upvote: var(--campus-upvote);
+  --color-campus-downvote: var(--campus-downvote);
+  --color-campus-success: var(--campus-success);
+  --color-campus-danger: var(--campus-danger);
+  --color-campus-warning: var(--campus-warning);
+}
+
+/* ==============================
+   GLOBAL STYLES
+================================= */
+
+html {
+  scroll-behavior: smooth;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  @apply bg-campus-bg text-campus-text font-sans antialiased;
+
+  min-width: 320px;
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ==============================
+   INTERACTIVE ELEMENTS
+================================= */
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+button,
+a {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--campus-primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   TEXT SELECTION
+================================= */
+
+::selection {
+  background: var(--campus-selection);
+  color: var(--campus-text);
+}
+
+/* ==============================
+   SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--campus-scrollbar);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--campus-scrollbar-hover);
+}
+
+/* ==============================
+   REUSABLE UI UTILITIES
+================================= */
+
+@utility campus-panel {
+  @apply rounded-lg border border-campus-border bg-campus-card;
+}
+
+@utility campus-button-primary {
+  @apply inline-flex items-center justify-center gap-2
+    rounded-full bg-campus-primary px-4 py-2
+    font-medium text-campus-on-primary
+    hover:bg-campus-hover
+    disabled:opacity-50;
+}
+
+@utility campus-button-secondary {
+  @apply inline-flex items-center justify-center gap-2
+    rounded-full bg-campus-surface px-4 py-2
+    font-medium text-campus-text
+    hover:bg-campus-border;
+}
+
+@utility campus-icon-button {
+  @apply inline-flex items-center justify-center
+    rounded-full p-2 text-campus-muted
+    hover:bg-campus-surface hover:text-campus-text;
+}
+
+@utility campus-input {
+  @apply w-full rounded-lg border border-campus-border
+    bg-campus-card px-4 py-2.5 text-campus-text
+    placeholder:text-campus-muted
+    focus:border-campus-primary focus:outline-none
+    focus:ring-2 focus:ring-campus-primary/10;
+}
+
+@utility campus-nav-item {
+  @apply flex items-center gap-3 rounded-lg
+    px-3 py-2.5 text-campus-text
+    hover:bg-campus-surface;
+}
+
+@utility campus-nav-active {
+  @apply bg-campus-secondary font-medium text-campus-primary;
+}
+
+/* ==============================
+   ANIMATIONS
+================================= */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-in {
+  animation: fade-in 180ms ease-out both;
+}
+
+@utility animate-slide-up {
+  animation: slide-up 200ms ease-out both;
+}
+
+/* ==============================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* ADMIN CHART COLORS */
+
+:root {
+  --chart-1: #c24120;
+  --chart-2: #7c3aed;
+  --chart-3: #2563eb;
+  --chart-4: #16803d;
+  --chart-5: #dc2626;
+  --chart-6: #b45309;
+}
+
+.dark {
+  --chart-1: #ff916b;
+  --chart-2: #c084fc;
+  --chart-3: #60a5fa;
+  --chart-4: #4ade80;
+  --chart-5: #ff7070;
+  --chart-6: #fbbf24;
+}
