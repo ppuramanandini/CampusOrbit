@@ -114,6 +114,7 @@ Keep this script and database credentials private. Never add real .env files, pa
 REST API overview
 All paths below are relative to /api. Protected endpoints require a Bearer token. Admin endpoints also require the administrator role.
 Method	Path	Purpose
+
 GET	/health	Health check
 POST	/auth/register	Register a student
 POST	/auth/login	Log in
